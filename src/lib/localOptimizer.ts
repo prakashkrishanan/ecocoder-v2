@@ -4,7 +4,6 @@ import { OptimizationResult, OptimizationStep, CodeMetrics } from '../types';
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
-// const GROQ_MODEL = 'llama-3.3-70b-versatile';
 const GROQ_MODEL = 'openai/gpt-oss-120b';
 
 // Proxied by Vite in dev (vite.config.ts) and by Vercel in production (vercel.json)
@@ -127,7 +126,8 @@ async function callGroq(
     body: JSON.stringify({
       model: GROQ_MODEL,
       temperature: 0.1,
-      max_tokens: maxTokens,
+      max_tokens: maxTokens * 2,
+      reasoning_effort: 'low',
       messages,
     }),
   });

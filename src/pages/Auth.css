@@ -1,0 +1,267 @@
+/* ... existing styles ... */
+/* Keep all previous styles, appending new ones */
+
+.auth-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #FDF4F5;
+}
+
+/* LEFT PANEL (Illustration) */
+.illustration-panel {
+  display: none;
+  width: 50%;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  background: #FDF4F5;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .illustration-panel {
+    display: flex;
+  }
+}
+
+.blobs-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+}
+
+/* ============================
+   Common Face Styles
+   ============================ */
+.face {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.eye {
+  width: 8px;
+  height: 8px;
+  background: black;
+  border-radius: 50%;
+}
+
+.mouth {
+  width: 12px;
+  height: 6px;
+  border-bottom: 2px solid black;
+  border-radius: 0 0 10px 10px;
+  margin-top: 5px;
+}
+
+/* SHY (Password Focused) Animations */
+.blobs-container.is-shy .face-purple {
+  transform: translateY(-20px) rotate(180deg) !important;
+  opacity: 0.5;
+}
+
+.blobs-container.is-shy .face-orange {
+  transform: translateX(-15px) rotateY(180deg) !important;
+}
+
+.blobs-container.is-shy .face-yellow {
+  transform: translateX(10px) rotateY(180deg) !important;
+}
+
+.blobs-container.is-shy .face-black {
+  transform: translateY(-10px) scaleY(0.1) !important;
+  /* Squinting/Hiding */
+}
+
+/* ============================
+   Blob Specifics
+   ============================ */
+
+/* PURPLE */
+.purple-blob {
+  position: absolute;
+  top: 20px;
+  left: 80px;
+  width: 140px;
+  height: 280px;
+  background: #4F46E5;
+  border-radius: 80px 80px 0 0;
+  transform: rotate(-10deg);
+  z-index: 1;
+}
+
+.face-purple {
+  top: 60px;
+  left: 40px;
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  flex-wrap: wrap;
+  width: 50px;
+  justify-content: center;
+}
+
+/* BLACK */
+.black-blob {
+  position: absolute;
+  top: 150px;
+  left: 190px;
+  width: 90px;
+  height: 180px;
+  background: #000000;
+  border-radius: 40px 40px 0 0;
+  z-index: 2;
+  transform: rotate(-5deg);
+}
+
+.face-black {
+  top: 30px;
+  left: 20px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 50px;
+}
+
+.eye-w {
+  width: 12px;
+  height: 6px;
+  background: white;
+  border-radius: 10px 10px 0 0;
+}
+
+.mouth-w {
+  width: 12px;
+  height: 4px;
+  background: white;
+  border-radius: 2px;
+  margin-top: 4px;
+}
+
+/* ORANGE */
+.orange-blob {
+  position: absolute;
+  bottom: 0px;
+  left: 20px;
+  width: 200px;
+  height: 140px;
+  background: #F97316;
+  border-radius: 100px 100px 0 0;
+  z-index: 3;
+}
+
+.face-orange {
+  top: 50px;
+  left: 70px;
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 50px;
+}
+
+/* YELLOW */
+.yellow-blob {
+  position: absolute;
+  bottom: 0px;
+  right: 30px;
+  width: 110px;
+  height: 200px;
+  background: #FFD600;
+  border-radius: 60px 60px 0 0;
+  z-index: 3;
+}
+
+.face-yellow {
+  top: 60px;
+  right: 25px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 40px;
+  gap: 8px;
+}
+
+
+/* RIGHT PANEL (Form) */
+.form-panel {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  padding: 2rem;
+}
+
+@media (min-width: 768px) {
+  .form-panel {
+    width: 50%;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+  }
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ============================
+   GOOGLE MODAL STYLES
+   ============================ */
+.google-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.google-modal-content {
+  background: white;
+  width: 400px;
+  max-width: 90%;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 24px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.account-item:hover {
+  background: #F3F4F6;
+  border-color: #E5E7EB;
+}

@@ -1,0 +1,9 @@
+{
+  "project_id": "znqihrntxrmcxpvxlzrb",
+  "functions": [
+    {
+      "name": "optimize-code",
+      "runtime": "deno"
+    }
+  ]
+}

@@ -4,7 +4,8 @@ import { OptimizationResult, OptimizationStep, CodeMetrics } from '../types';
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+// const GROQ_MODEL = 'llama-3.3-70b-versatile';
+const GROQ_MODEL = 'openai/gpt-oss-120b';
 
 // Proxied by Vite in dev (vite.config.ts) and by Vercel in production (vercel.json)
 const GROQ_URL = '/api/groq/openai/v1/chat/completions';

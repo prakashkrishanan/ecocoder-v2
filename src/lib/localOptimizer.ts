@@ -4,22 +4,17 @@ import { OptimizationResult, OptimizationStep, CodeMetrics } from '../types';
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
-const GROQ_MODEL = 'qwen/qwen3.8-27b';
+const GROQ_MODEL = 'llama-3.3-70b-versatile';
 
-// In dev, go through the Vite proxy (avoids CORS). In production, call directly.
-const GROQ_URL = import.meta.env.DEV
-  ? '/api/groq/openai/v1/chat/completions'
-  : 'https://api.groq.com/openai/v1/chat/completions';
-
-const JDOODLE_URL = import.meta.env.DEV
-  ? '/api/execute'
-  : 'https://api.jdoodle.com/v1/execute';
+// Proxied by Vite in dev (vite.config.ts) and by Vercel in production (vercel.json)
+const GROQ_URL = '/api/groq/openai/v1/chat/completions';
+const JDOODLE_URL = '/api/execute';
 
 function getGroqKey(): string {
   return (import.meta.env.VITE_GROQ_API_KEY ?? '').trim();
 }
 
-console.info('[EcoCoder] Groq key loaded:', getGroqKey() ? 'yes' : 'NO — check .env and restart dev server');
+console.info('[EcoCoder] Groq key loaded:', getGroqKey() ? 'yes' : 'NO — check .env / Vercel env vars');
 
 // ─── Language Detection ───────────────────────────────────────────────────────
 
@@ -31,7 +26,7 @@ function detectLanguage(code: string): string {
   if (/\bfn\s+\w+\s*\(/.test(code) || code.includes('let mut')) return 'rust';
   if (code.includes('std::') || /#include\s*<(iostream|vector|string|map|algorithm)>/.test(code)) return 'cpp';
   if (code.includes('#include') || /\bint\s+main\s*\(/.test(code)) return 'c';
-  if (/\bdef\s+\w+\s*\(/.test(code) || /^\s*(from\s+\w+\s+)?import\s+\w+/m.test(code) || /\bprint\s*\(/.test(code) && !/;\s*$/m.test(code)) return 'python';
+  if (/\bdef\s+\w+\s*\(/.test(code) || /^\s*(from\s+\w+\s+)?import\s+\w+/m.test(code) || (/\bprint\s*\(/.test(code) && !/;\s*$/m.test(code))) return 'python';
   if (/\bfunction\s/.test(code) || /\b(const|let|var)\s/.test(code) || /console\.log/.test(code) || /=>/.test(code)) return 'javascript';
   return 'universal';
 }
@@ -119,7 +114,7 @@ async function callGroq(
 ): Promise<string> {
   const apiKey = getGroqKey();
   if (!apiKey) {
-    throw new Error('Groq API key not found. Add VITE_GROQ_API_KEY to .env (project root) and restart the dev server.');
+    throw new Error('Groq API key not found. Add VITE_GROQ_API_KEY to .env (local) or Vercel Environment Variables (live).');
   }
 
   const response = await fetch(GROQ_URL, {
@@ -139,7 +134,7 @@ async function callGroq(
   if (!response.ok) {
     const body = await response.text();
     if (response.status === 401) throw new Error(`Groq auth failed (401) — key is invalid. ${body}`);
-    if (response.status === 400 || response.status === 404) throw new Error(`Groq request rejected (${response.status}) — model "${GROQ_MODEL}" may be retired. ${body}`);
+    if (response.status === 400 || response.status === 404) throw new Error(`Groq request rejected (${response.status}) — model "${GROQ_MODEL}" may be retired or proxy path is wrong. ${body}`);
     if (response.status === 429) throw new Error(`Groq rate limit hit (429) — wait a minute and retry. ${body}`);
     throw new Error(`Groq API error ${response.status}: ${body}`);
   }
@@ -305,7 +300,7 @@ Rules:
   );
 
   const fenceMatch = rawCode.match(/```[\w+#-]*\s*\n([\s\S]*?)```/);
-  const optimizedCode = (fenceMatch ? fenceMatch[1] : rawCode).trimEnd().trim();
+  const optimizedCode = (fenceMatch ? fenceMatch[1] : rawCode).trim();
 
   if (!optimizedCode) throw new Error('Groq returned empty optimized code');
 

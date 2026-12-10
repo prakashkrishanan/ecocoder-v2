@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/groq/:path*", "destination": "https://api.groq.com/:path*" },
+    { "source": "/api/execute", "destination": "https://api.jdoodle.com/v1/execute" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
